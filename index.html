@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JWTGuard — 100% Offline JWT Decoder, Security Auditor &amp; Local HS256 Verifier</title>
+  <meta name="description" content="Decode JWT header and payload strictly inside your browser with zero uploads. Detect alg:none, missing exp, jku/kid injection, plaintext sensitive claims, verify HS256/384/512 signatures locally with WebCrypto, and copy redacted payloads safely." />
+  <meta name="keywords" content="offline jwt decoder, local jwt debugger, jwt security checker no upload, jwt auditor, webcrypto hs256 verifier, redact jwt claims" />
+  <meta property="og:title" content="JWTGuard — Offline JWT Decoder &amp; Security Auditor" />
+  <meta property="og:description" content="Debug production JWTs without sending a single byte to any server. Local WebCrypto signature verification, 8 security checks, and one-click PII redaction." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ranxiang116-cmyk.github.io/jwtguard/" />
+  <link rel="canonical" href="https://ranxiang116-cmyk.github.io/jwtguard/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "JWTGuard",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (Web Browser & Node.js CLI)",
+    "url": "https://ranxiang116-cmyk.github.io/jwtguard/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "100% client-side JWT decoder, security auditor, WebCrypto HS256/384/512 signature verifier, and redacted payload exporter."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0f17; --panel: #121826; --panel-2: #182032; --border: #253047;
+      --text: #e6edf7; --muted: #93a3be; --accent: #38bdf8;
+      --ok: #34d399; --warn: #fbbf24; --crit: #f87171;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--sans); color: var(--text); line-height: 1.5;
+      background: radial-gradient(circle at top right, rgba(99,102,241,0.09), transparent 42%), var(--bg);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border); background: rgba(11,15,23,0.9);
+      backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .badge {
+      font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid rgba(52,211,153,0.4); color: var(--ok); background: rgba(52,211,153,0.08);
+    }
+    .nav-links { display: flex; gap: 15px; align-items: center; font-size: 0.88rem; flex-wrap: wrap; }
+    .hero { padding: 24px 0 16px; }
+    .hero h1 { margin: 0 0 8px; font-size: 1.72rem; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: var(--muted); max-width: 820px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-top: 14px; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+    .card-hd {
+      padding: 11px 14px; border-bottom: 1px solid var(--border); background: var(--panel-2);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    textarea, input.inp {
+      width: 100%; background: #090d14; color: #dce7f7; border: 0; padding: 13px;
+      font-family: var(--mono); font-size: 0.84rem; line-height: 1.55; outline: none;
+    }
+    textarea { min-height: 170px; resize: vertical; word-break: break-all; }
+    input.inp { border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
+    pre.out {
+      margin: 0; padding: 13px; background: #090d14; font-family: var(--mono); font-size: 0.83rem;
+      line-height: 1.55; overflow: auto; max-height: 300px; color: #dbeafe;
+    }
+    .btn {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+    }
+    .btn.pri { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: transparent; color: #fff; }
+    .pill { padding: 3px 9px; border-radius: 999px; font-family: var(--mono); font-size: 0.76rem; font-weight: 700; }
+    .pill.ok { background: rgba(52,211,153,0.16); color: var(--ok); }
+    .pill.warn { background: rgba(251,191,36,0.16); color: var(--warn); }
+    .pill.crit { background: rgba(248,113,113,0.16); color: var(--crit); }
+    .finding {
+      display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px;
+      background: #0d1320; border-left: 3px solid var(--accent); margin-bottom: 8px; font-size: 0.85rem;
+    }
+    .finding.CRITICAL { border-left-color: var(--crit); }
+    .finding.WARN { border-left-color: var(--warn); }
+    .cli-box { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 8px; }
+    .cli-box pre {
+      margin: 8px 0 0; padding: 12px; background: #080c13; border: 1px solid var(--border);
+      border-radius: 8px; overflow-x: auto; font-family: var(--mono); font-size: 0.82rem; color: #bae6fd;
+    }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 28px; padding: 18px 0 34px;
+      color: var(--muted); font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span>🛡️ JWTGuard</span>
+        <span class="badge">100% Offline · Zero Uploads</span>
+      </div>
+      <div class="nav-links">
+        <a href="https://ranxiang116-cmyk.github.io/">All Tools</a>
+        <a href="https://ranxiang116-cmyk.github.io/specforge/">SpecForge</a>
+        <a href="https://ranxiang116-cmyk.github.io/envforge/">EnvForge</a>
+        <a href="https://ranxiang116-cmyk.github.io/cronpulse/">CronPulse</a>
+        <a href="https://github.com/ranxiang116-cmyk/jwtguard" target="_blank" rel="noopener">GitHub &amp; CLI</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Decode, Audit &amp; Verify Production JWTs Locally in Your Browser</h1>
+      <p>Never paste production bearer tokens into cloud debuggers. JWTGuard decodes headers &amp; claims offline, checks for <code>alg:none</code> / missing <code>exp</code> / <code>jku</code> &amp; <code>kid</code> injection / plaintext secrets, verifies <code>HS256/384/512</code> via WebCrypto, and generates redacted payloads safe for bug reports.</p>
+    </section>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div class="card-hd">
+            <strong>Encoded JWT (Bearer prefix supported)</strong>
+            <div style="display:flex;gap:6px;">
+              <button id="btnGood" class="btn">Valid Sample</button>
+              <button id="btnBad" class="btn">Insecure Sample</button>
+              <button id="btnClear" class="btn">Clear</button>
+            </div>
+          </div>
+          <textarea id="jwtInput" spellcheck="false" placeholder="Paste eyJhbGciOi... here"></textarea>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <strong>🔐 Local HMAC Signature Verification (WebCrypto)</strong>
+            <span id="verifyBadge" class="pill warn">No Secret</span>
+          </div>
+          <div style="padding:12px 14px;">
+            <input id="secretInput" class="inp" type="text" placeholder="Optional HS256/384/512 secret (stays 100% in browser memory)" />
+            <div id="verifyDetail" style="margin-top:8px;font-size:0.82rem;color:var(--muted);"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <strong>🛡️ Security Audit Findings</strong>
+            <span id="expBadge" class="pill ok">Status</span>
+          </div>
+          <div id="auditList" style="padding:12px 14px;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-hd"><strong>Decoded Header</strong><button id="btnCopyHdr" class="btn">Copy</button></div>
+          <pre id="hdrOut" class="out"></pre>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <strong>Decoded Payload</strong>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <label style="font-size:0.8rem;color:var(--muted);"><input id="chkRedact" type="checkbox" /> Redact PII / Secrets</label>
+              <button id="btnCopyPay" class="btn pri">Copy Payload</button>
+            </div>
+          </div>
+          <pre id="payOut" class="out"></pre>
+        </div>
+      </div>
+    </div>
+
+    <section class="cli-box">
+      <strong>⚙️ Automate JWT Security Audits in CI with the Zero-Dependency Node.js CLI</strong>
+      <pre>git clone https://github.com/ranxiang116-cmyk/jwtguard.git &amp;&amp; cd jwtguard
+node cli.mjs "$TOKEN" --secret "$JWT_SECRET" --redact
+node cli.mjs "$TOKEN" --audit-strict</pre>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>JWTGuard · MIT License · Zero telemetry, zero network requests.</div>
+    <div>Offline DevTools Suite: <a href="https://ranxiang116-cmyk.github.io/specforge/">SpecForge</a> · <a href="https://ranxiang116-cmyk.github.io/envforge/">EnvForge</a> · <a href="https://ranxiang116-cmyk.github.io/cronpulse/">CronPulse</a></div>
+  </footer>
+
+  <script type="module">
+    import { decodeJwt, auditJwt, verifyHmacSignature, createHmacJwt, redactPayload, bytesToBase64Url } from './engine.js';
+
+    const $ = (id) => document.getElementById(id);
+    const DEMO_SECRET = 'demo-local-hmac-key-2026';
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function render() {
+      const raw = $('jwtInput').value.trim();
+      if (!raw) {
+        $('hdrOut').textContent = '';
+        $('payOut').textContent = '';
+        $('auditList').innerHTML = '<div style="color:var(--muted);font-size:0.85rem;">Paste a JWT above to inspect.</div>';
+        $('expBadge').className = 'pill warn';
+        $('expBadge').textContent = 'Empty';
+        return;
+      }
+      try {
+        const d = decodeJwt(raw);
+        const a = auditJwt(d);
+        $('hdrOut').textContent = JSON.stringify(d.header, null, 2);
+        const shownPay = $('chkRedact').checked ? redactPayload(d.payload) : d.payload;
+        $('payOut').textContent = JSON.stringify(shownPay, null, 2);
+
+        if (a.status === 'valid-window') {
+          $('expBadge').className = 'pill ok';
+          $('expBadge').textContent = `Active (${Math.round(a.expiresInSec / 60)}m left)`;
+        } else if (a.status === 'expired') {
+          $('expBadge').className = 'pill crit';
+          $('expBadge').textContent = 'Expired';
+        } else {
+          $('expBadge').className = 'pill warn';
+          $('expBadge').textContent = a.status;
+        }
+
+        $('auditList').innerHTML = a.findings.length
+          ? a.findings.map((f) => `<div class="finding ${f.severity}"><span class="pill ${f.severity === 'CRITICAL' ? 'crit' : (f.severity === 'WARN' ? 'warn' : 'ok')}">${f.severity}</span><span>${esc(f.message)}</span></div>`).join('')
+          : '<div class="finding"><span class="pill ok">CLEAN</span><span>All 8 offline JWT security checks passed.</span></div>';
+
+        const v = await verifyHmacSignature(d, $('secretInput').value);
+        $('verifyBadge').className = 'pill ' + (v.valid ? 'ok' : (v.supported && !$('secretInput').value ? 'warn' : 'crit'));
+        $('verifyBadge').textContent = v.valid ? 'Signature Valid ✓' : ($('secretInput').value ? 'Invalid / Unsupported' : 'Enter Secret');
+        $('verifyDetail').textContent = v.reason;
+      } catch (e) {
+        $('hdrOut').textContent = '';
+        $('payOut').textContent = `Error: ${e.message}`;
+        $('expBadge').className = 'pill crit';
+        $('expBadge').textContent = 'Parse Error';
+        $('auditList').innerHTML = `<div class="finding CRITICAL"><span class="pill crit">ERROR</span><span>${esc(e.message)}</span></div>`;
+      }
+    }
+
+    async function loadGood() {
+      const now = Math.floor(Date.now() / 1000);
+      const tok = await createHmacJwt(
+        { alg: 'HS256', typ: 'JWT' },
+        { sub: 'usr_demo_42', iss: 'https://auth.example.com', aud: 'billing-api', role: 'engineer', iat: now - 120, exp: now + 3600 },
+        DEMO_SECRET
+      );
+      $('jwtInput').value = tok;
+      $('secretInput').value = DEMO_SECRET;
+      render();
+    }
+
+    function loadBad() {
+      const now = Math.floor(Date.now() / 1000);
+      const enc = new TextEncoder();
+      const h = bytesToBase64Url(enc.encode(JSON.stringify({ alg: 'none', typ: 'JWT', kid: '../../etc/passwd', jku: 'https://untrusted.example/jwks.json' })));
+      const p = bytesToBase64Url(enc.encode(JSON.stringify({ sub: 'usr_99', email: 'alice@example.com', user_password: 'demo_plaintext_secret', exp: now - 300 })));
+      $('jwtInput').value = `${h}.${p}.`;
+      $('secretInput').value = '';
+      render();
+    }
+
+    ['jwtInput', 'secretInput', 'chkRedact'].forEach((id) => {
+      $(id).addEventListener('input', render);
+      $(id).addEventListener('change', render);
+    });
+    $('btnGood').addEventListener('click', loadGood);
+    $('btnBad').addEventListener('click', loadBad);
+    $('btnClear').addEventListener('click', () => { $('jwtInput').value = ''; $('secretInput').value = ''; render(); });
+    $('btnCopyHdr').addEventListener('click', () => navigator.clipboard.writeText($('hdrOut').textContent));
+    $('btnCopyPay').addEventListener('click', () => navigator.clipboard.writeText($('payOut').textContent));
+
+    loadGood();
+  </script>
+</body>
+</html>
