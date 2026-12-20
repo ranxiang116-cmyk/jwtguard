@@ -95,8 +95,72 @@
       color: var(--muted); font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
   </style>
+
+  <style id="df-i18n-style">
+    .df-topbar {
+      background: #080c14; border-bottom: 1px solid #1e293b;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", Inter, sans-serif;
+      font-size: 12px; color: #cbd5e1;
+    }
+    .df-topbar-in {
+      max-width: 1280px; margin: 0 auto; padding: 7px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .df-tb-left, .df-tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .df-back {
+      color: #7dd3fc; text-decoration: none; font-weight: 700; white-space: nowrap;
+    }
+    .df-back:hover { text-decoration: underline; }
+    .df-free-pill {
+      padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      color: #34d399; border: 1px solid rgba(52,211,153,0.38); background: rgba(52,211,153,0.09);
+      white-space: nowrap;
+    }
+    .df-lang-group {
+      display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px;
+      background: #0f172a; border: 1px solid #253047;
+    }
+    .df-lang-btn {
+      border: 0 !important; background: transparent !important; color: #94a3b8 !important;
+      padding: 2px 8px !important; border-radius: 999px !important; font-size: 11px !important;
+      font-weight: 600 !important; cursor: pointer !important; line-height: 1.4 !important;
+    }
+    .df-lang-btn:hover { color: #e2e8f0 !important; }
+    .df-lang-btn.active { background: rgba(56,189,248,0.22) !important; color: #e0f2fe !important; }
+    .df-tb-btn {
+      display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      text-decoration: none !important; color: #fff !important; white-space: nowrap;
+    }
+    .df-tb-btn.global { background: linear-gradient(135deg, #0284c7, #4f46e5); }
+    .df-tb-btn.cn { background: linear-gradient(135deg, #7c3aed, #db2777); }
+    #devforge-pro-banner .df-pro-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    #devforge-pro-banner .df-pro-btn {
+      display: inline-block; padding: 10px 15px; border-radius: 8px; font-weight: 700;
+      font-size: 0.86rem; text-decoration: none !important; color: #fff !important; white-space: nowrap;
+    }
+    #devforge-pro-banner .df-pro-btn.global { background: linear-gradient(135deg, #0284c7, #4f46e5); }
+    #devforge-pro-banner .df-pro-btn.cn { background: linear-gradient(135deg, #7c3aed, #db2777); }
+  </style>
 </head>
 <body>
+  <div class="df-topbar">
+    <div class="df-topbar-in">
+      <div class="df-tb-left">
+        <a class="df-back" href="https://ranxiang116-cmyk.github.io/" data-df-i18n="df_back">← DevForge</a>
+        <span class="df-free-pill" data-df-i18n="df_free_pill">100% Free Online Trial · Local &amp; Zero Uploads</span>
+      </div>
+      <div class="df-tb-right">
+        <div class="df-lang-group" role="group" aria-label="Language switcher">
+          <button class="df-lang-btn" data-df-lang="zh" type="button">简体中文</button>
+          <button class="df-lang-btn" data-df-lang="en" type="button">EN</button>
+          <button class="df-lang-btn" data-df-lang="ja" type="button">日本語</button>
+        </div>
+        <a class="df-tb-btn global" href="https://buy.polar.sh/polar_cl_BYHZDe7jsrqsuBCiXvemobTD6KFs9KTEhUoE50poThn" target="_blank" rel="noopener" data-df-i18n="df_tb_global">Polar $9</a>
+        <a class="df-tb-btn cn" href="https://ifdian.net/a/devforge" target="_blank" rel="noopener" data-df-i18n="df_tb_cn">爱发电 ¥9.9</a>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="wrap nav">
       <div class="brand">
@@ -115,19 +179,19 @@
 
   <main class="wrap">
     <section class="hero">
-      <h1>Decode, Audit &amp; Verify Production JWTs Locally in Your Browser</h1>
-      <p>Never paste production bearer tokens into cloud debuggers. JWTGuard decodes headers &amp; claims offline, checks for <code>alg:none</code> / missing <code>exp</code> / <code>jku</code> &amp; <code>kid</code> injection / plaintext secrets, verifies <code>HS256/384/512</code> via WebCrypto, and generates redacted payloads safe for bug reports.</p>
+      <h1 data-df-i18n="h1">Decode, Audit &amp; Verify Production JWTs Locally in Your Browser</h1>
+      <p data-df-i18n="lead">Never paste production bearer tokens into cloud debuggers. JWTGuard decodes headers &amp; claims offline, checks for <code>alg:none</code> / missing <code>exp</code> / <code>jku</code> &amp; <code>kid</code> injection / plaintext secrets, verifies <code>HS256/384/512</code> via WebCrypto, and generates redacted payloads safe for bug reports.</p>
     </section>
 
     <div class="grid">
       <div>
         <div class="card">
           <div class="card-hd">
-            <strong>Encoded JWT (Bearer prefix supported)</strong>
+            <strong data-df-i18n="lbl_in">Encoded JWT (Bearer prefix supported)</strong>
             <div style="display:flex;gap:6px;">
-              <button id="btnGood" class="btn">Valid Sample</button>
-              <button id="btnBad" class="btn">Insecure Sample</button>
-              <button id="btnClear" class="btn">Clear</button>
+              <button id="btnGood" class="btn" data-df-i18n="btn_good">Valid Sample</button>
+              <button id="btnBad" class="btn" data-df-i18n="btn_bad">Insecure Sample</button>
+              <button id="btnClear" class="btn" data-df-i18n="btn_clr">Clear</button>
             </div>
           </div>
           <textarea id="jwtInput" spellcheck="false" placeholder="Paste eyJhbGciOi... here"></textarea>
@@ -135,7 +199,7 @@
 
         <div class="card">
           <div class="card-hd">
-            <strong>🔐 Local HMAC Signature Verification (WebCrypto)</strong>
+            <strong data-df-i18n="lbl_hmac">🔐 Local HMAC Signature Verification (WebCrypto)</strong>
             <span id="verifyBadge" class="pill warn">No Secret</span>
           </div>
           <div style="padding:12px 14px;">
@@ -146,7 +210,7 @@
 
         <div class="card">
           <div class="card-hd">
-            <strong>🛡️ Security Audit Findings</strong>
+            <strong data-df-i18n="lbl_audit">🛡️ Security Audit Findings</strong>
             <span id="expBadge" class="pill ok">Status</span>
           </div>
           <div id="auditList" style="padding:12px 14px;"></div>
@@ -155,15 +219,15 @@
 
       <div>
         <div class="card">
-          <div class="card-hd"><strong>Decoded Header</strong><button id="btnCopyHdr" class="btn">Copy</button></div>
+          <div class="card-hd"><strong data-df-i18n="lbl_hdr">Decoded Header</strong><button id="btnCopyHdr" class="btn" data-df-i18n="btn_copy">Copy</button></div>
           <pre id="hdrOut" class="out"></pre>
         </div>
         <div class="card">
           <div class="card-hd">
-            <strong>Decoded Payload</strong>
+            <strong data-df-i18n="lbl_pay">Decoded Payload</strong>
             <div style="display:flex;gap:8px;align-items:center;">
               <label style="font-size:0.8rem;color:var(--muted);"><input id="chkRedact" type="checkbox" /> Redact PII / Secrets</label>
-              <button id="btnCopyPay" class="btn pri">Copy Payload</button>
+              <button id="btnCopyPay" class="btn pri" data-df-i18n="btn_copy_pay">Copy Payload</button>
             </div>
           </div>
           <pre id="payOut" class="out"></pre>
@@ -180,12 +244,15 @@ node cli.mjs "$TOKEN" --audit-strict</pre>
   </main>
 
   
-    <section id="devforge-pro-banner" style="margin:24px 0 8px;padding:16px 18px;border-radius:12px;border:1px solid rgba(56,189,248,0.38);background:linear-gradient(135deg,rgba(2,132,199,0.14),rgba(79,70,229,0.14));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
-      <div style="max-width:740px;">
-        <div style="font-weight:700;font-size:1rem;color:#e6edf7;margin-bottom:4px;">⚡ Upgrade to DevForge Pro CLI — Offline CI/CD Guardrails ($9 one-time)</div>
-        <div style="font-size:0.86rem;color:#cbd5e1;">Scan entire repositories locally for leaked <code>.env</code> secrets, expiring/weak X.509 certs &amp; hardcoded JWTs. Includes <code>.devforgerc.json</code> team rules, CI exit-code gates &amp; GitHub Code Scanning SARIF 2.1.0 export. Zero dependencies, zero telemetry.</div>
+        <section id="devforge-pro-banner" style="margin:24px 0 8px;padding:18px 20px;border-radius:12px;border:1px solid rgba(56,189,248,0.38);background:linear-gradient(135deg,rgba(2,132,199,0.14),rgba(79,70,229,0.14));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+      <div style="max-width:680px;">
+        <div style="font-weight:700;font-size:1rem;color:#e6edf7;margin-bottom:4px;" data-df-i18n="df_pro_title">⚡ DevForge Pro CLI — Offline CI/CD Guardrails ($9 one-time)</div>
+        <div style="font-size:0.86rem;color:#cbd5e1;" data-df-i18n="df_pro_desc">Free web tools cover single-file checks anytime. Upgrade for cross-repo local scanning of leaked <code>.env</code> secrets, expiring/weak X.509 certs &amp; hardcoded JWTs, <code>.devforgerc.json</code> rules, CI exit-code gates &amp; SARIF 2.1.0 export. Zero dependencies, zero telemetry.</div>
       </div>
-      <a href="https://buy.polar.sh/polar_cl_BYHZDe7jsrqsuBCiXvemobTD6KFs9KTEhUoE50poThn" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border-radius:8px;font-weight:700;font-size:0.88rem;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0284c7,#4f46e5);white-space:nowrap;">Get Pro CLI ($9) →</a>
+      <div class="df-pro-actions">
+        <a class="df-pro-btn global" href="https://buy.polar.sh/polar_cl_BYHZDe7jsrqsuBCiXvemobTD6KFs9KTEhUoE50poThn" target="_blank" rel="noopener" data-df-i18n="df_btn_global">Global · Polar ($9) →</a>
+        <a class="df-pro-btn cn" href="https://ifdian.net/a/devforge" target="_blank" rel="noopener" data-df-i18n="df_btn_cn">CN · Afdian Early Bird (¥9.9) →</a>
+      </div>
     </section>
 
     <footer class="wrap">
@@ -281,6 +348,40 @@ node cli.mjs "$TOKEN" --audit-strict</pre>
     $('btnCopyPay').addEventListener('click', () => navigator.clipboard.writeText($('payOut').textContent));
 
     loadGood();
+  </script>
+  <script id="df-i18n-script">
+    (function () {
+      const DF_I18N = {"en": {"df_back": "← DevForge", "df_free_pill": "100% Free Online Trial · Local & Zero Uploads", "df_tb_global": "Polar $9", "df_tb_cn": "Afdian ¥9.9", "df_pro_title": "⚡ DevForge Pro CLI — Offline CI/CD Guardrails ($9 one-time)", "df_pro_desc": "Free web tools cover single-file checks anytime. Upgrade for cross-repo local scanning of leaked <code>.env</code> secrets, expiring/weak X.509 certs &amp; hardcoded JWTs, <code>.devforgerc.json</code> rules, CI exit-code gates &amp; SARIF 2.1.0 export. Zero dependencies, zero telemetry.", "df_btn_global": "Global · Polar ($9) →", "df_btn_cn": "CN · Afdian Early Bird (¥9.9) →", "h1": "Decode, Audit & Verify Production JWTs Locally in Your Browser", "lead": "Never paste production bearer tokens into cloud debuggers. JWTGuard decodes headers &amp; claims offline, checks for <code>alg:none</code> / missing <code>exp</code> / <code>jku</code> &amp; <code>kid</code> injection / plaintext secrets, verifies <code>HS256/384/512</code> via WebCrypto, and generates redacted payloads safe for bug reports.", "lbl_in": "Encoded JWT (Bearer prefix supported)", "btn_good": "Valid Sample", "btn_bad": "Insecure Sample", "btn_clr": "Clear", "lbl_hmac": "🔐 Local HMAC Signature Verification (WebCrypto)", "lbl_audit": "🛡️ Security Audit Findings", "lbl_hdr": "Decoded Header", "lbl_pay": "Decoded Payload", "btn_copy": "Copy", "btn_copy_pay": "Copy Payload"}, "zh": {"df_back": "← DevForge 总门户", "df_free_pill": "100% 免费在线试用 · 纯本地零上传", "df_tb_global": "海外 Polar $9", "df_tb_cn": "国内早鸟 ¥9.9", "df_pro_title": "⚡ DevForge Pro CLI — 离线 CI/CD 安全门禁（早鸟低价体验）", "df_pro_desc": "网页版永久免费试用单文件检测。升级 Pro CLI 解锁跨仓库批量扫描（<code>.env</code> 泄露密钥、弱/过期证书与硬编码 JWT）、<code>.devforgerc.json</code> 团队规则、CI 退出码拦截及 SARIF 2.1.0 报告导出。零依赖、零上传。", "df_btn_global": "海外版 · Polar ($9 买断) →", "df_btn_cn": "国内早鸟 · 爱发电 ¥9.9 →", "h1": "纯本地离线解码、安全体检与验签生产 JWT", "lead": "切勿把生产令牌贴进云端网站！JWTGuard 100% 在浏览器本地解析 Header 与 Payload，自动检测 <code>alg:none</code>、缺失 <code>exp</code>、<code>jku</code>/<code>kid</code> 注入与明文敏感字段，支持 WebCrypto 离线验签 <code>HS256/384/512</code> 与一键脱敏复制。", "lbl_in": "原始 JWT 字符串（支持 Bearer 前缀）", "btn_good": "安全示例", "btn_bad": "风险示例", "btn_clr": "清空", "lbl_hmac": "🔐 本地 HMAC 签名验证（WebCrypto）", "lbl_audit": "🛡️ 安全审计结果", "lbl_hdr": "Header 解码结果", "lbl_pay": "Payload 解码结果", "btn_copy": "复制", "btn_copy_pay": "复制 Payload"}, "ja": {"df_back": "← DevForge トップ", "df_free_pill": "100% 無料オンライン試用 · ローカル完結", "df_tb_global": "Polar $9", "df_tb_cn": "爱发电 ¥9.9", "df_pro_title": "⚡ DevForge Pro CLI — オフライン CI/CD ガードレール", "df_pro_desc": "Web 版は単一ファイル検証を永久無料でお試し可能。Pro 版はリポジトリ横断の <code>.env</code>・証明書・JWT 一括スキャン、<code>.devforgerc.json</code>、CI ブロック、SARIF 2.1.0 出力に対応。", "df_btn_global": "海外版 · Polar ($9 買い切り) →", "df_btn_cn": "中国国内先行 · 爱发电 ¥9.9 →", "h1": "本番 JWT をブラウザ内で完全オフライン解析・監査・署名検証", "lead": "本番トークンを外部サービスに送らないでください。JWTGuard は <code>alg:none</code>・期限切れ・<code>jku</code>/<code>kid</code>・平文機密をローカル検出し、WebCrypto で <code>HS256/384/512</code> を検証します。", "lbl_in": "JWT 文字列 (Bearer 接頭辞対応)", "btn_good": "正常例", "btn_bad": "脆弱例", "btn_clr": "クリア", "lbl_hmac": "🔐 ローカル HMAC 署名検証 (WebCrypto)", "lbl_audit": "🛡️ セキュリティ監査結果", "lbl_hdr": "Header デコード結果", "lbl_pay": "Payload デコード結果", "btn_copy": "コピー", "btn_copy_pay": "Payload をコピー"}};
+      const DF_HTML_KEYS = new Set(["lead", "df_pro_desc"]);
+      function detect() {
+        try {
+          const s = localStorage.getItem("devforge_lang");
+          if (s && DF_I18N[s]) return s;
+        } catch {}
+        const n = (navigator.language || "en").toLowerCase();
+        if (n.startsWith("zh")) return "zh";
+        if (n.startsWith("ja")) return "ja";
+        return "en";
+      }
+      function apply(lang) {
+        const d = DF_I18N[lang] || DF_I18N.en;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+        document.querySelectorAll("[data-df-i18n]").forEach(el => {
+          const k = el.getAttribute("data-df-i18n");
+          if (!d[k]) return;
+          if (DF_HTML_KEYS.has(k)) el.innerHTML = d[k];
+          else el.textContent = d[k];
+        });
+        document.querySelectorAll("[data-df-lang]").forEach(b => {
+          b.classList.toggle("active", b.getAttribute("data-df-lang") === lang);
+        });
+        try { localStorage.setItem("devforge_lang", lang); } catch {}
+      }
+      document.querySelectorAll("[data-df-lang]").forEach(b => {
+        b.addEventListener("click", () => apply(b.getAttribute("data-df-lang")));
+      });
+      apply(detect());
+    })();
   </script>
 </body>
 </html>
